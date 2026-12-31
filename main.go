@@ -318,6 +318,9 @@ func (c *Condutor) progresso(d *Dialogo) {
 	if n/10 > c.faixa {
 		c.faixa = n / 10
 		dizer("Instalando: %d por cento.", c.faixa*10)
+		if c.faixa == 9 {
+			dizer("Os arquivos já foram copiados. A preparação final demora alguns minutos sem mudar a porcentagem. É normal.")
+		}
 	}
 }
 
