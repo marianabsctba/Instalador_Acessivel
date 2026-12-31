@@ -487,8 +487,8 @@ func (c *Condutor) esperarPainel(url string) {
 	dizer("Vou avisar quando o painel responder. Pode levar alguns minutos.")
 	h := &http.Client{Timeout: 5 * time.Second, Transport: &http.Transport{
 		DisableKeepAlives: true, TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}} // certificado proprio, so testa presenca
-	time.Sleep(20 * time.Second)
 	aviso := time.Now()
+	caiu := false // so vale o painel que sumiu e voltou; outro aparelho poderia estar respondendo
 	for t := time.Now(); time.Since(t) < 15*time.Minute; time.Sleep(3 * time.Second) {
 		if time.Since(aviso) > time.Minute {
 			dizer("Ainda esperando o firewall ligar.")
@@ -496,11 +496,12 @@ func (c *Condutor) esperarPainel(url string) {
 		}
 		r, err := h.Get(url)
 		if err != nil {
+			caiu = true
 			continue
 		}
 		b, _ := io.ReadAll(io.LimitReader(r.Body, 1<<16))
 		r.Body.Close()
-		if r.StatusCode != 200 || !strings.Contains(string(b), "OPNsense") {
+		if !caiu || r.StatusCode != 200 || !strings.Contains(string(b), "OPNsense") {
 			continue
 		}
 		// Se a senha padrao ainda abre o SSH, ele ligou pelo pendrive de novo.
@@ -514,5 +515,5 @@ func (c *Condutor) esperarPainel(url string) {
 		}
 		sair(0, "Pronto. O OPNsense instalado está funcionando. Painel: %s. Usuário: root. O navegador vai avisar que o certificado não é conhecido; isso é normal na primeira vez.", url)
 	}
-	sair(2, "O painel não respondeu em 15 minutos. Confira se o pendrive foi retirado e se o firewall está ligado.")
+	sair(2, "Não consegui confirmar o painel em 15 minutos. Confira se o pendrive foi retirado e se o firewall está ligado.")
 }
