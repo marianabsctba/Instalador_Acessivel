@@ -4,6 +4,14 @@ Conduz a instalação **oficial** do OPNsense a partir de outro computador, por 
 com perguntas em texto simples, uma por vez. Feito para quem usa leitor de tela.
 Não é um OPNsense modificado: a imagem e a lógica de instalação são as oficiais.
 
+## Baixar
+
+[Baixar o instalador.exe, versão 0.1.0, para Windows de 64 bits](https://github.com/marianabsctba/Instalador_Acessivel/releases/download/v0.1.0/instalador.exe)
+
+O programa não tem assinatura digital, então o Windows pode avisar que não o
+reconhece. Para abrir mesmo assim, escolha "Mais informações" e depois
+"Executar assim mesmo".
+
 ## Como usar
 
 1. Ligue o firewall pelo pendrive do OPNsense (imagem `vga` ou `serial`).
@@ -36,4 +44,11 @@ vez de desenhar, entrega a pergunta ao computador e devolve a resposta.
 ## Compilar
 
     go test ./...
-    go build -o instalador.exe .
+    go build -trimpath -o instalador.exe .
+
+## Licença
+
+BSD de 2 cláusulas, a mesma do OPNsense: veja [LICENSE](LICENSE). As licenças
+das bibliotecas usadas estão em [LICENCAS-DE-TERCEIROS.txt](LICENCAS-DE-TERCEIROS.txt).
+
+Projeto independente, sem vínculo com o OPNsense nem com a Deciso.
